@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-073658-5542-TwoPhotonRabiConstraintPolynomialConjecture",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every nonnegative integer $N$ and each parity $\\rho\\in\\{0,1\\}$, does the constraint polynomial of the two-photon asymmetric quantum Rabi model satisfy both assertions?\n\n1. At critical coupling $x=1$, the following polynomial identity holds for every real bias $\\varepsilon$.\n\n$$\nP_N(1,y)=\\prod_{n=1}^{N}\\bigl(y+2n(2n+2\\rho-1)\\bigr).\n$$\n\n2. For every $\\varepsilon\\ge 0$ and every $x>1$, the coefficients of $y^i$ in $P_N(x,y)$ are strictly positive for all $0\\le i\\le N$, and $P_N(x,y)\\ne 0$ for every real $y>0$.",
+          "title": "Reyes Bustos–Wakayama Conjecture 4.5 on two-photon Rabi constraint polynomials",
+          "value": "The product identifies the roots of the constraint polynomial at critical coupling explicitly. Beyond critical coupling, coefficient positivity excludes positive roots in $y=\\Delta^2$."
+        },
+        "zh": {
+          "statement": "对每个非负整数 $N$ 和每种宇称 $\\rho\\in\\{0,1\\}$，双光子非对称量子 Rabi 模型的约束多项式是否同时满足以下两个断言？\n\n1. 在临界耦合 $x=1$ 处，对每个实偏置 $\\varepsilon$，有如下多项式恒等式。\n\n$$\nP_N(1,y)=\\prod_{n=1}^{N}\\bigl(y+2n(2n+2\\rho-1)\\bigr).\n$$\n\n2. 对所有 $\\varepsilon\\ge 0$ 和 $x>1$，$P_N(x,y)$ 的 $y^i$ 项系数在 $0\\le i\\le N$ 时均严格为正，且对所有实数 $y>0$ 均有 $P_N(x,y)\\ne 0$。",
+          "title": "Reyes Bustos–Wakayama 关于双光子量子 Rabi 模型约束多项式的猜想 4.5",
+          "value": "乘积公式给出临界耦合处约束多项式的全部根。越过临界耦合后，系数的正性排除 $y=\\Delta^2$ 的正根。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Cid Reyes Bustos",
+          "Masato Wakayama"
+        ],
+        "locator": "arXiv:2609.00750v1, §4.2, Conjecture 4.5, p. 23. The recurrence is in §4.1, Definition 4.1 and Eq. (18), p. 18.",
+        "path": "README.md",
+        "prior_credit": "Reyes Bustos and Wakayama posed Conjecture 4.5. Their Proposition 4.4 gives bias independence at critical coupling. TrureTuring proves the critical-coupling factorization for every real bias and both supercritical conclusions for nonnegative bias in D5.S3.Quantum.Dynamics.TwoPhotonRabiConstraintPolynomials.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "9555f46826eac9dac85453c7ca45c7c7e392d55d",
+        "sha256": "4198d1cc53ae5697230e3f5caf200d0f9904d8f9b9d8ed7f92048dcd386b8d1d"
+      },
+      "state": "preparing",
+      "target_digest": "1788e82dcbb63688db1786cd7c3e197af50a9aec096532e8be75bf65d6078ded"
+    }
+  }
 }
