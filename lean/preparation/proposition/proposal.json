@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every nonnegative integer $N$ and each parity $\\rho\\in\\{0,1\\}$, does the constraint polynomial of the two-photon asymmetric quantum Rabi model satisfy both assertions?",
+      "id": "parameters",
+      "lean_fragment": "∀ (N : ℕ) (ρ : ℝ), (ρ = 0 ∨ ρ = 1) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $N\\in\\mathbb Z_{\\ge 0}$ and $\\rho\\in\\{0,1\\}$. The model uses $x=(2g)^2$ and $y=\\Delta^2$. For real $x$ and bias $\\varepsilon$, write $P_k(x,y)=P_k^{(N,\\rho,\\varepsilon)}(x,y)$ and regard it as a polynomial in $y$ over $\\mathbb R$. Definition 4.1 gives the recurrence below.\n\n$$\n\\begin{aligned}\nP_0(x,y)&=1,\\\\\nP_1(x,y)&=y+2x(4N+2\\rho+2\\varepsilon-1)-4(1+\\varepsilon),\\\\\nP_k(x,y)&=\\bigl(y+2xk(4N+2\\rho-2k+2\\varepsilon+1)-4k(k+\\varepsilon)\\bigr)P_{k-1}(x,y)\\\\\n&\\quad-4k(k-1)\\bigl(2(N-k+1)+\\rho\\bigr)\\bigl(2(N-k+1)+\\rho-1\\bigr)xP_{k-2}(x,y)\n\\qquad(k\\ge 2).\n\\end{aligned}\n$$",
+      "id": "recurrence",
+      "lean_fragment": "noncomputable def TwoPhotonRabi.constraintPoly (N : ℕ) (ρ ε x : ℝ) : ℕ → ℝ[X]\n  | 0 => 1\n  | 1 => X + C (2 * x * (4 * N + 2 * ρ + 2 * ε - 1) - 4 * (1 + ε))\n  | k + 2 =>\n      (X + C (2 * x * ((k : ℝ) + 2) *\n          (4 * N + 2 * ρ - 2 * ((k : ℝ) + 2) + 2 * ε + 1) -\n          4 * ((k : ℝ) + 2) * (((k : ℝ) + 2) + ε))) *\n          TwoPhotonRabi.constraintPoly N ρ ε x (k + 1) -\n        C (4 * ((k : ℝ) + 2) * ((k : ℝ) + 1) *\n          (2 * ((N : ℝ) - ((k : ℝ) + 2) + 1) + ρ) *\n          (2 * ((N : ℝ) - ((k : ℝ) + 2) + 1) + ρ - 1) * x) *\n          TwoPhotonRabi.constraintPoly N ρ ε x k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. At critical coupling $x=1$, the following polynomial identity holds for every real bias $\\varepsilon$.\n\n$$\nP_N(1,y)=\\prod_{n=1}^{N}\\bigl(y+2n(2n+2\\rho-1)\\bigr).\n$$",
+      "id": "critical_factorization",
+      "lean_fragment": "∀ ε : ℝ, TwoPhotonRabi.constraintPoly N ρ ε 1 N =\n      ∏ n ∈ Finset.Icc 1 N,\n        (X + C (2 * (n : ℝ) * (2 * n + 2 * ρ - 1)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. For every $\\varepsilon\\ge 0$ and every $x>1$, the coefficients of $y^i$ in $P_N(x,y)$ are strictly positive for all $0\\le i\\le N$",
+      "id": "supercritical_coefficients",
+      "lean_fragment": "∀ ε : ℝ, 0 ≤ ε → ∀ x : ℝ, 1 < x →\n      (∀ i ≤ N, 0 < (TwoPhotonRabi.constraintPoly N ρ ε x N).coeff i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. For every $\\varepsilon\\ge 0$ and every $x>1$, the coefficients of $y^i$ in $P_N(x,y)$ are strictly positive for all $0\\le i\\le N$, and $P_N(x,y)\\ne 0$ for every real $y>0$.",
+      "id": "supercritical_no_positive_root",
+      "lean_fragment": "∀ y : ℝ, 0 < y → (TwoPhotonRabi.constraintPoly N ρ ε x N).eval y ≠ 0",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-9555f46826eac9dac85453c7ca45c7c7e392d55d",
+  "reading": {
+    "en": {
+      "contribution": "The target records the product identity at critical coupling and strict coefficient positivity with no positive roots in the supercritical regime under the archived nonnegative-bias convention.",
+      "credit": "Cid Reyes Bustos and Masato Wakayama posed Conjecture 4.5 in arXiv:2609.00750v1. Their Proposition 4.4 gives bias independence at critical coupling. TrureTuring has a formal proof of the target under the recorded bias convention at its pinned declaration.",
+      "motivation": "The constraint polynomials encode conditions for Juddian solutions of the two-photon asymmetric quantum Rabi model. The conjecture asks what these polynomials do at and beyond critical coupling.",
+      "statement": "For every nonnegative integer $N$ and each parity $\\rho\\in\\{0,1\\}$, does the constraint polynomial of the two-photon asymmetric quantum Rabi model satisfy both assertions?\n\n1. At critical coupling $x=1$, the following polynomial identity holds for every real bias $\\varepsilon$.\n\n$$\nP_N(1,y)=\\prod_{n=1}^{N}\\bigl(y+2n(2n+2\\rho-1)\\bigr).\n$$\n\n2. For every $\\varepsilon\\ge 0$ and every $x>1$, the coefficients of $y^i$ in $P_N(x,y)$ are strictly positive for all $0\\le i\\le N$, and $P_N(x,y)\\ne 0$ for every real $y>0$.",
+      "title": "Reyes Bustos–Wakayama Conjecture 4.5 on two-photon Rabi constraint polynomials"
+    },
+    "zh": {
+      "contribution": "目标写出临界耦合时的显式因式分解，并在档案登记的非负偏置范围内陈述超临界时的系数严格正性及无正实根。",
+      "credit": "Cid Reyes Bustos 和 Masato Wakayama 在 arXiv:2609.00750v1 提出猜想 4.5，并在命题 4.4 证明临界耦合时多项式与偏置无关。TrureTuring 的固定声明证明了档案偏置约定下的完整目标。",
+      "motivation": "双光子非对称量子 Rabi 模型的约束多项式描述 Juddian 解所满足的条件。猜想考察这些多项式在临界耦合与超临界耦合下的性质。",
+      "statement": "对每个非负整数 $N$ 和每种宇称 $\\rho\\in\\{0,1\\}$，双光子非对称量子 Rabi 模型的约束多项式是否同时满足以下两个断言？\n\n1. 在临界耦合 $x=1$ 处，对每个实偏置 $\\varepsilon$，有如下多项式恒等式。\n\n$$\nP_N(1,y)=\\prod_{n=1}^{N}\\bigl(y+2n(2n+2\\rho-1)\\bigr).\n$$\n\n2. 对所有 $\\varepsilon\\ge 0$ 和 $x>1$，$P_N(x,y)$ 的 $y^i$ 项系数在 $0\\le i\\le N$ 时均严格为正，且对所有实数 $y>0$ 均有 $P_N(x,y)\\ne 0$。",
+      "title": "Reyes Bustos–Wakayama 关于双光子量子 Rabi 模型约束多项式的猜想 4.5"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-073658-5542-TwoPhotonRabiConstraintPolynomialConjecture",
+  "review_scope": {
+    "boundary_cases": "The N = 0 polynomial and empty product both equal 1. The critical part is at x = 1. The supercritical part allows ε = 0 and ranges over x > 1 and positive real y for the root assertion.",
+    "correspondence": {
+      "conclusion": "The target conjoins the full critical product identity with the strict positivity of coefficients through degree N and the resulting absence of positive real roots in the supercritical part.",
+      "correspondence": "The polynomial variable maps to X, scalars to C, the product to the inclusive natural interval, coefficients to coeff and substitution at y to eval.",
+      "definitions": "In the recurrence of Definition 4.1, x and ε are scalar parameters and y is the polynomial variable. The frozen file implements both base values and the remaining recurrence in ℝ[X].",
+      "hypotheses": "N is natural and ρ is either 0 or 1. The critical part sets x = 1 for arbitrary real bias. The supercritical part assumes x > 1 and ε ≥ 0 according to the archived reading.",
+      "reviewer": "site-review-ymfS0IK2sNHGcTbqYxkhdR8oarlA3joO2Tb2rSN-NXE",
+      "scope": "Conjecture 4.5 gives the critical and supercritical polynomial assertions. Its supercritical sentence leaves the bias range implicit. The archived issue #10148 reading fixes the nonnegative branch using the convention on pp. 17–18.",
+      "source_statement": "The source is arXiv:2609.00750v1, Conjecture 4.5 on p. 23, with Definition 4.1 and Eq. (18) on p. 18 and Proposition 4.4 on p. 22."
+    },
+    "dependencies": "The frozen file imports Mathlib. The source definition and sign convention fix the mathematical object. The registered TrureTuring result supplies a separate proof of the matched target.",
+    "domains": "N and coefficient indices are natural numbers. Parity takes the real values 0 and 1. Bias, coupling parameter x and the evaluation argument y are real.",
+    "nonvacuity": "Both parities are realizable, the critical identity includes N = 1, and the supercritical hypotheses admit ε = 0, x = 2 and y = 1.",
+    "preparer": "site-publication-9555f46826eac9dac85453c7ca45c7c7e392d55d",
+    "reviewer": "site-review-ymfS0IK2sNHGcTbqYxkhdR8oarlA3joO2Tb2rSN-NXE",
+    "source_sha256": "4198d1cc53ae5697230e3f5caf200d0f9904d8f9b9d8ed7f92048dcd386b8d1d",
+    "target_digest": "1788e82dcbb63688db1786cd7c3e197af50a9aec096532e8be75bf65d6078ded"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Cid Reyes Bustos",
+      "Masato Wakayama"
+    ],
+    "locator": "arXiv:2609.00750v1, §4.2, Conjecture 4.5, p. 23. The recurrence is in §4.1, Definition 4.1 and Eq. (18), p. 18.",
+    "path": "README.md",
+    "prior_credit": "Reyes Bustos and Wakayama posed Conjecture 4.5. Their Proposition 4.4 gives bias independence at critical coupling. TrureTuring proves the critical-coupling factorization for every real bias and both supercritical conclusions for nonnegative bias in D5.S3.Quantum.Dynamics.TwoPhotonRabiConstraintPolynomials.result at 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "9555f46826eac9dac85453c7ca45c7c7e392d55d",
+    "sha256": "4198d1cc53ae5697230e3f5caf200d0f9904d8f9b9d8ed7f92048dcd386b8d1d"
+  },
+  "source_digest": "4198d1cc53ae5697230e3f5caf200d0f9904d8f9b9d8ed7f92048dcd386b8d1d",
+  "sources": {
+    "README.md": {
+      "sha256": "4198d1cc53ae5697230e3f5caf200d0f9904d8f9b9d8ed7f92048dcd386b8d1d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Polynomial\n\nnoncomputable def TwoPhotonRabi.constraintPoly (N : ℕ) (ρ ε x : ℝ) : ℕ → ℝ[X]\n  | 0 => 1\n  | 1 => X + C (2 * x * (4 * N + 2 * ρ + 2 * ε - 1) - 4 * (1 + ε))\n  | k + 2 =>\n      (X + C (2 * x * ((k : ℝ) + 2) *\n          (4 * N + 2 * ρ - 2 * ((k : ℝ) + 2) + 2 * ε + 1) -\n          4 * ((k : ℝ) + 2) * (((k : ℝ) + 2) + ε))) *\n          TwoPhotonRabi.constraintPoly N ρ ε x (k + 1) -\n        C (4 * ((k : ℝ) + 2) * ((k : ℝ) + 1) *\n          (2 * ((N : ℝ) - ((k : ℝ) + 2) + 1) + ρ) *\n          (2 * ((N : ℝ) - ((k : ℝ) + 2) + 1) + ρ - 1) * x) *\n          TwoPhotonRabi.constraintPoly N ρ ε x k\n\ndef wishpool_target_prop : Prop :=\n  ∀ (N : ℕ) (ρ : ℝ), (ρ = 0 ∨ ρ = 1) →\n    (∀ ε : ℝ, TwoPhotonRabi.constraintPoly N ρ ε 1 N =\n      ∏ n ∈ Finset.Icc 1 N,\n        (X + C (2 * (n : ℝ) * (2 * n + 2 * ρ - 1)))) ∧\n    (∀ ε : ℝ, 0 ≤ ε → ∀ x : ℝ, 1 < x →\n      (∀ i ≤ N, 0 < (TwoPhotonRabi.constraintPoly N ρ ε x N).coeff i) ∧\n        ∀ y : ℝ, 0 < y → (TwoPhotonRabi.constraintPoly N ρ ε x N).eval y ≠ 0)\n",
+    "state": "preparing",
+    "target_digest": "1788e82dcbb63688db1786cd7c3e197af50a9aec096532e8be75bf65d6078ded"
+  },
+  "target_id": "proposition"
+}

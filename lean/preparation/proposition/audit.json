@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "N = 0 is included and both values of ρ are admitted at that index.",
+      "clause": "parameters",
+      "conclusion": "For each admissible N and ρ, Lean asks for the critical and supercritical assertions together.",
+      "definitions": "N indexes the terminal polynomial, and the real parameter ρ has the two parity values 0 and 1.",
+      "dependencies": "The common quantifiers bind the arguments of the polynomial family defined by the recurrence in the target.",
+      "hypotheses": "The disjunction ρ = 0 or ρ = 1 is the shared hypothesis for both parts of the target.",
+      "nonvacuity": "For example N = 1 is admissible with ρ = 0 or ρ = 1, so the common hypothesis has instances.",
+      "quantifiers": "Every natural number N and each of the two parity values are in scope for both parts of the conjunction.",
+      "scope_and_credit": "Remark 4.3 and Proposition 4.4 provide the degree and parity conventions used in Reyes Bustos and Wakayama Conjecture 4.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lean k + 2 corresponds to paper index k + 2, so its predecessors k + 1 and k implement the displayed one-step and two-step lags. The formula runs in real arithmetic, including the subtraction from N.",
+      "clause": "recurrence",
+      "conclusion": "The base values are 1 and the displayed monic linear polynomial. The remaining branch multiplies the preceding polynomial by the stated linear factor and subtracts the stated scalar times the polynomial two indices back.",
+      "definitions": "The polynomial indeterminate X represents y, and C embeds each displayed real scalar in ℝ[X]. The physical names x = (2g)^2 and y = Δ^2 explain the variables.",
+      "dependencies": "The definition uses Mathlib real polynomials and scalar embedding C. The recursive calls are at strictly smaller indices.",
+      "hypotheses": "The family is defined for real x and ε. The target restricts ρ to 0 and 1 and applies the branch hypotheses at the point of use.",
+      "nonvacuity": "The three clauses of the recursion determine a polynomial for every natural recurrence index from the two displayed base values.",
+      "quantifiers": "For fixed N, ρ, ε and x, the natural recurrence index ranges through 0, 1 and every integer k at least 2.",
+      "scope_and_credit": "Definition 4.1 and Eq. (18) on p. 18 give the recurrence. Proposition 4.1 identifies the substitution x = (2g)^2 and y = Δ^2 on that page.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At N = 0 the product is empty and equals 1, which is the initial recurrence value.",
+      "clause": "critical_factorization",
+      "conclusion": "The Lean equality is in ℝ[X], with Finset.Icc 1 N implementing the full inclusive product from 1 to N.",
+      "definitions": "The terminal member P_N is evaluated at x = 1 as a polynomial in y. The product has the factor y + 2n(2n + 2ρ − 1) at index n.",
+      "dependencies": "The identity uses the recurrence at x = 1 and the product in the real polynomial ring. The paper establishes bias independence in Proposition 4.4.",
+      "hypotheses": "The common hypotheses are N natural and ρ either 0 or 1. The critical assertion sets x = 1 and allows any real ε.",
+      "nonvacuity": "At N = 1 the product has one factor and addresses the actual parity-dependent linear polynomial.",
+      "quantifiers": "For every admissible N and parity the identity quantifies over every real ε.",
+      "scope_and_credit": "The formula is the first assertion of Conjecture 4.5 on p. 23. The archived issue #10148 convention takes all real biases here, consistent with Proposition 4.4 on p. 22.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bias boundary ε = 0 is included, while x = 1 has its own assertion. For N = 0 this clause is the positivity of the sole constant coefficient.",
+      "clause": "supercritical_coefficients",
+      "conclusion": "All coefficients from the constant term through the y^N coefficient are strictly positive.",
+      "definitions": "Polynomial.coeff i is the scalar coefficient of y^i in the terminal constraint polynomial P_N.",
+      "dependencies": "Equation (18) has monic linear factors and a scalar term multiplying the polynomial two steps back, so the terminal polynomial has degree N.",
+      "hypotheses": "The common degree and parity hypotheses apply together with ε ≥ 0 and x > 1 for this assertion.",
+      "nonvacuity": "For every allowed N one can take ε = 0 and x = 2, and the coefficient range always includes index 0.",
+      "quantifiers": "For every real ε and x satisfying the supercritical hypotheses, Lean quantifies over every natural coefficient index i at most N.",
+      "scope_and_credit": "Conjecture 4.5 states coefficient positivity for x > 1. The frozen nonnegative-bias reading follows the archived issue #10148 and the nonnegative branch convention on pp. 17–18.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The positive-root statement quantifies over the open half-line y > 0. The coefficient clause also supplies the positive constant term at y = 0.",
+      "clause": "supercritical_no_positive_root",
+      "conclusion": "The evaluated polynomial is nonzero for every positive real y, which expresses absence of positive roots in the direction stated in the paper.",
+      "definitions": "Polynomial.eval y substitutes the positive real number y for X in the same terminal polynomial used in the coefficient clause.",
+      "dependencies": "The paper gives this as a consequence of coefficient positivity. Evaluating the finite polynomial sum at positive y yields a positive value because the constant coefficient is positive.",
+      "hypotheses": "This conjunct inherits ε ≥ 0 and real x > 1 from its enclosing implication, together with the common degree and parity hypotheses.",
+      "nonvacuity": "The root domain contains y = 1 and all other positive real numbers whenever the supercritical hypotheses hold.",
+      "quantifiers": "The nested universal quantifier ranges over every real y satisfying y > 0 at each allowed N, ρ, ε and x.",
+      "scope_and_credit": "The last phrase of Conjecture 4.5 states the root consequence and the frozen Lean target records it explicitly under the same supercritical bias convention.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9696988e81a6ce3cdb485a877be1da70ac1e2a29c7540a15f62225814d501e21",
+  "repository": "lean4human/L4H-20261210-073658-5542-TwoPhotonRabiConstraintPolynomialConjecture",
+  "reviewer_operation": "site-review-ymfS0IK2sNHGcTbqYxkhdR8oarlA3joO2Tb2rSN-NXE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five checked clauses cover the common degree and parity quantifiers, the real polynomial family of Definition 4.1 and Eq. (18), the full critical product, every coefficient through degree N and the positive-root consequence. They retain the archived reading of Conjecture 4.5, with unrestricted real bias at critical coupling and the nonnegative branch at supercritical coupling. The paper leaves the latter bias range implicit in the conjecture itself.",
+  "source_digest": "4198d1cc53ae5697230e3f5caf200d0f9904d8f9b9d8ed7f92048dcd386b8d1d",
+  "target_id": "proposition"
+}
