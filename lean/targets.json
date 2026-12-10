@@ -24,6 +24,30 @@
           "value": "乘积公式给出临界耦合处约束多项式的全部根。越过临界耦合后，系数的正性排除 $y=\\Delta^2$ 的正根。"
         }
       },
+      "review": {
+        "boundary_cases": "The N = 0 polynomial and empty product both equal 1. The critical part is at x = 1. The supercritical part allows ε = 0 and ranges over x > 1 and positive real y for the root assertion.",
+        "correspondence": {
+          "conclusion": "The target conjoins the full critical product identity with the strict positivity of coefficients through degree N and the resulting absence of positive real roots in the supercritical part.",
+          "correspondence": "The polynomial variable maps to X, scalars to C, the product to the inclusive natural interval, coefficients to coeff and substitution at y to eval.",
+          "definitions": "In the recurrence of Definition 4.1, x and ε are scalar parameters and y is the polynomial variable. The frozen file implements both base values and the remaining recurrence in ℝ[X].",
+          "hypotheses": "N is natural and ρ is either 0 or 1. The critical part sets x = 1 for arbitrary real bias. The supercritical part assumes x > 1 and ε ≥ 0 according to the archived reading.",
+          "reviewer": "site-review-ymfS0IK2sNHGcTbqYxkhdR8oarlA3joO2Tb2rSN-NXE",
+          "scope": "Conjecture 4.5 gives the critical and supercritical polynomial assertions. Its supercritical sentence leaves the bias range implicit. The archived issue #10148 reading fixes the nonnegative branch using the convention on pp. 17–18.",
+          "source_statement": "The source is arXiv:2609.00750v1, Conjecture 4.5 on p. 23, with Definition 4.1 and Eq. (18) on p. 18 and Proposition 4.4 on p. 22."
+        },
+        "dependencies": "The frozen file imports Mathlib. The source definition and sign convention fix the mathematical object. The registered TrureTuring result supplies a separate proof of the matched target.",
+        "domains": "N and coefficient indices are natural numbers. Parity takes the real values 0 and 1. Bias, coupling parameter x and the evaluation argument y are real.",
+        "evidence": {
+          "audit_sha256": "ab2f1a892e22408602daa6e427aa2a01ceae2250cdc3e889e22e697da20bdb98",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9696988e81a6ce3cdb485a877be1da70ac1e2a29c7540a15f62225814d501e21"
+        },
+        "nonvacuity": "Both parities are realizable, the critical identity includes N = 1, and the supercritical hypotheses admit ε = 0, x = 2 and y = 1.",
+        "preparer": "site-publication-9555f46826eac9dac85453c7ca45c7c7e392d55d",
+        "reviewer": "site-review-ymfS0IK2sNHGcTbqYxkhdR8oarlA3joO2Tb2rSN-NXE",
+        "source_sha256": "4198d1cc53ae5697230e3f5caf200d0f9904d8f9b9d8ed7f92048dcd386b8d1d",
+        "target_digest": "1788e82dcbb63688db1786cd7c3e197af50a9aec096532e8be75bf65d6078ded"
+      },
       "source": {
         "authors": [
           "Cid Reyes Bustos",
@@ -35,7 +59,7 @@
         "revision": "9555f46826eac9dac85453c7ca45c7c7e392d55d",
         "sha256": "4198d1cc53ae5697230e3f5caf200d0f9904d8f9b9d8ed7f92048dcd386b8d1d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1788e82dcbb63688db1786cd7c3e197af50a9aec096532e8be75bf65d6078ded"
     }
   }
